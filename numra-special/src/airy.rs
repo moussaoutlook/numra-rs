@@ -112,31 +112,31 @@ fn airy_series_fg(x: f64) -> (f64, f64) {
 /// Asymptotic Ai(x) for large positive x: Ai(x) ~ e^{-zeta} / (2*sqrt(pi)*x^{1/4})
 fn airy_ai_asymptotic_pos(x: f64) -> f64 {
     let pi = core::f64::consts::PI;
-    let zeta = 2.0 / 3.0 * x.powf(1.5);
-    (-zeta).exp() / (2.0 * pi.sqrt() * x.powf(0.25))
+    let zeta = 2.0 / 3.0 * x*x.sqrt();
+    (-zeta).exp() / (2.0 * pi.sqrt() * x.sqrt().sqrt())
 }
 
 /// Asymptotic Ai(x) for large negative x: Ai(-x) ~ sin(zeta + pi/4) / (sqrt(pi)*x^{1/4})
 fn airy_ai_asymptotic_neg(x: f64) -> f64 {
     let pi = core::f64::consts::PI;
     let xabs = x.abs();
-    let zeta = 2.0 / 3.0 * xabs.powf(1.5);
-    (zeta + pi / 4.0).sin() / (pi.sqrt() * xabs.powf(0.25))
+    let zeta = 2.0 / 3.0 * xabs*xabs.sqrt();
+    (zeta + pi / 4.0).sin() / (pi.sqrt() * xabs.sqrt().sqrt())
 }
 
 /// Asymptotic Bi(x) for large positive x: Bi(x) ~ e^{zeta} / (sqrt(pi)*x^{1/4})
 fn airy_bi_asymptotic_pos(x: f64) -> f64 {
     let pi = core::f64::consts::PI;
-    let zeta = 2.0 / 3.0 * x.powf(1.5);
-    zeta.exp() / (pi.sqrt() * x.powf(0.25))
+    let zeta = 2.0 / 3.0 * x*x.sqrt();
+    zeta.exp() / (pi.sqrt() * x.sqrt().sqrt())
 }
 
 /// Asymptotic Bi(x) for large negative x: Bi(-x) ~ cos(zeta + pi/4) / (sqrt(pi)*x^{1/4})
 fn airy_bi_asymptotic_neg(x: f64) -> f64 {
     let pi = core::f64::consts::PI;
     let xabs = x.abs();
-    let zeta = 2.0 / 3.0 * xabs.powf(1.5);
-    (zeta + pi / 4.0).cos() / (pi.sqrt() * xabs.powf(0.25))
+    let zeta = 2.0 / 3.0 * xabs*xabs.sqrt();
+    (zeta + pi / 4.0).cos() / (pi.sqrt() * xabs.sqrt().sqrt())
 }
 
 #[cfg(test)]
